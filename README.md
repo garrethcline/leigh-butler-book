@@ -23,6 +23,16 @@ After the internship I wrote a second edition of the book (version 2.3, 556 page
 - `second-edition/reader.html` and `second-edition/text.html`: the same page view and text view, for this edition.
 - `second-edition/Leigh_Butler_Book_Second_Edition.pdf` and `.epub`: the book.
 
+## Testing and deployment
+
+Every push to `main` and every pull request runs `.github/workflows/site.yml`:
+
+1. Test, on the self-hosted WSL runner (labels `self-hosted`, `Linux`): `tests/check_site.py` crawls the site from `index.html` and checks every link, asset and book file, one version across all pages, each PDF's page count against the landing page, and each EPUB's structure. `tests/browser_check.py` opens the site in Chromium: the landing page on desktop and phone, every page of each PDF in the page view, and each EPUB in the text view.
+2. Deploy to GitHub Pages, only from `main` and only after the tests pass.
+3. Check the live site: `tests/live_check.py` waits until the live site serves the new version, then checks every page and file on it.
+
+Pages has to publish from the workflow: Settings, Pages, Build and deployment, Source: GitHub Actions.
+
 ## Updates
 
 GitHub Pages lets browsers keep a page for 10 minutes. Each page checks `version.json` without the cache and reloads once if the site has changed, and the book files are fetched with the same version tag. After changing the site, change the version in `version.json` and in `SITE_VERSION` at the top of each page to the same new value.

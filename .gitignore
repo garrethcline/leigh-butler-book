@@ -1,0 +1,4 @@
+.venv/
+_site/
+tests/.pdf_pages.json
+__pycache__/
