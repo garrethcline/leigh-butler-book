@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Reading · The Leigh Household, Concise Edition</title>
+<title>Reading · The Leigh Household, Second Edition</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,7 +200,7 @@ html, body {
   <button class="icon-btn" id="search-toggle" aria-label="Search the book">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
   </button>
-  <a class="icon-btn" href="Leigh_Butler_Book_Concise_Edition.pdf" download aria-label="Download the PDF">
+  <a class="icon-btn" href="Leigh_Butler_Book_Second_Edition.pdf" download aria-label="Download the PDF">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
   </a>
   <a class="icon-btn" href="text.html" aria-label="Text view" title="Text view (flowing text)">Aa</a>
@@ -250,8 +250,8 @@ import * as pdfjsLib from '../lib/pdfjs/pdf.min.mjs';
 pdfjsLib.GlobalWorkerOptions.workerSrc = '../lib/pdfjs/pdf.worker.min.mjs';
 globalThis.pdfjsLib = pdfjsLib;   // the viewer module reads it from here
 
-const PDF_URL = 'Leigh_Butler_Book_Concise_Edition.pdf?v=1';
-const PAGE_KEY = 'leigh-concise-pdf-page';
+const PDF_URL = 'Leigh_Butler_Book_Second_Edition.pdf?v=1';
+const PAGE_KEY = 'leigh-second-pdf-page';
 const isPhone = () => window.innerWidth < 720;
 const fitValue = () => isPhone() ? 'page-width' : 'page-fit';
 
@@ -297,7 +297,7 @@ async function start() {
   } catch (err) {
     console.error(err);
     $('loading').innerHTML = '<div class="mark" style="animation:none">◆</div><div class="err-title">Unable to open the book</div>' +
-      '<div>Please refresh the page, or open the PDF directly.</div><a class="btn" href="Leigh_Butler_Book_Concise_Edition.pdf">Open the PDF</a>';
+      '<div>Please refresh the page, or open the PDF directly.</div><a class="btn" href="Leigh_Butler_Book_Second_Edition.pdf">Open the PDF</a>';
     return;
   }
   try { pageLabels = await pdfDoc.getPageLabels(); } catch (e) { pageLabels = null; }

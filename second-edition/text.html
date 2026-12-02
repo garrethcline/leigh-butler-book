@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Text View · The Leigh Household, Concise Edition</title>
+<title>Text View · The Leigh Household, Second Edition</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -706,7 +706,7 @@ body.mode-page .nav-arrow { opacity: 0.85; background: var(--chrome-bg); }
     <div class="error-text" id="error-text">
       Please try refreshing the page, or download the EPUB directly to read in your preferred application.
     </div>
-    <a class="error-link" href="Leigh_Butler_Book_Concise_Edition.epub" download>Download EPUB</a>
+    <a class="error-link" href="Leigh_Butler_Book_Second_Edition.epub" download>Download EPUB</a>
   </div>
 
   <button class="nav-arrow prev" id="prev" aria-label="Previous page">
@@ -741,12 +741,12 @@ body.mode-page .nav-arrow { opacity: 0.85; background: var(--chrome-bg); }
 <script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
 
 <script>
-const STORAGE_KEY = 'leigh-concise-book-position';
-const FONT_SIZE_KEY = 'leigh-concise-book-fontsize';
-const THEME_KEY = 'leigh-concise-book-theme';
+const STORAGE_KEY = 'leigh-second-book-position';
+const FONT_SIZE_KEY = 'leigh-second-book-fontsize';
+const THEME_KEY = 'leigh-second-book-theme';
 
 let book, rendition, currentFontSize, currentTheme;
-const MODE_KEY = 'leigh-concise-book-mode';
+const MODE_KEY = 'leigh-second-book-mode';
 let mode = 'flow';   // this page is the flowing-text view; the PDF view is reader.html
 
 // Printed book page: US Letter (8.5 x 11 in) at 96 px per inch
@@ -890,7 +890,7 @@ async function createRendition(target) {
 
 async function loadBook() {
   try {
-    book = ePub('Leigh_Butler_Book_Concise_Edition.epub?v=1', { openAs: 'epub' });
+    book = ePub('Leigh_Butler_Book_Second_Edition.epub?v=1', { openAs: 'epub' });
     await book.ready;
     await createRendition(localStorage.getItem(STORAGE_KEY));
     buildTOC();
