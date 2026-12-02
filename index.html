@@ -4,7 +4,7 @@
 <script>
 /* Fresh-copy check: GitHub Pages lets browsers keep pages for 10 minutes.
    This asks for version.json without the cache and reloads once if the site has changed. */
-var SITE_VERSION = '2026-12-02c';
+var SITE_VERSION = '2026-12-02d';
 (function () {
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -53,11 +53,8 @@ h1 { font-size: 2.1rem; font-weight: 700; line-height: 1.2; }
 }
 .read:hover, .read:focus-visible { background: #111; color: #fff; }
 .links { margin-top: 1rem; font-size: 0.95rem; }
-.links a, .first a { color: #111; text-decoration: underline; text-underline-offset: 3px; }
-.links .sep, .first .sep { margin: 0 0.45rem; color: #777; }
-hr { border: 0; border-top: 1px solid #bbb; width: 6rem; margin: 2.6rem auto 1.4rem; }
-.first { font-size: 0.9rem; }
-.first .label { display: block; margin-bottom: 0.25rem; color: #333; }
+.links a { color: #111; text-decoration: underline; text-underline-offset: 3px; }
+.links .sep { margin: 0 0.45rem; color: #777; }
 footer { margin-top: 2.6rem; font-size: 0.8rem; color: #555; line-height: 1.45; }
 @media (max-width: 480px) {
   body { font-size: 17px; }
@@ -85,14 +82,6 @@ footer { margin-top: 2.6rem; font-size: 0.8rem; color: #555; line-height: 1.45; 
       <a href="second-edition/Leigh_Butler_Book_Second_Edition.epub" download>EPUB</a>
     </div>
 
-    <hr>
-    <div class="first">
-      <span class="label">First edition, my capstone at The International Butler Academy (2026, 220 pages)</span>
-      <a href="reader.html">Read</a><span class="sep">·</span>
-      <a href="text.html">Text view</a><span class="sep">·</span>
-      <a href="Leigh_Butler_Book.pdf" download>PDF</a><span class="sep">·</span>
-      <a href="Leigh_Butler_Book.epub" download>EPUB</a>
-    </div>
   </div>
 
   <footer>The Leigh family, their staff and their homes are fictional. The book was written with AI tools; I set the household, the structure and the standards, and checked and edited the text.</footer>

@@ -2,7 +2,7 @@
 
 My capstone project at The International Butler Academy (February to April 2026): an operations manual for a fictional family with three homes in New York and Toronto. It has step-by-step standard operating procedures for each home, cleaning standards, scoring guides for staff and vendors, and the daily working documents a butler would use. It received the highest capstone grade in my cohort.
 
-Read it online: https://garrethcline.github.io/leigh-butler-book/ (the site opens on the second edition; the first edition is linked below it)
+Read it online: https://garrethcline.github.io/leigh-butler-book/ (the site opens on the second edition)
 
 ## How it was written
 

@@ -31,7 +31,7 @@ print(f'ok    live site serves version {want}')
 errors = []
 landing = get(f'index.html?t={time.time()}')[1].decode('utf-8')
 paths = sorted({h for h in re.findall(r'href="([^"#?]+)', landing) if not h.startswith('http')})
-for path in ['index.html'] + paths:
+for path in ['index.html', 'reader.html', 'text.html', 'Leigh_Butler_Book.pdf', 'Leigh_Butler_Book.epub'] + paths:
     try:
         status = get(path)[0]
         print(f'ok    {status} {path}')

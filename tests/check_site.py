@@ -41,7 +41,10 @@ def local_target(page, ref):
 
 
 # ---- discovery crawl -------------------------------------------------------
-seen, queue, files = set(), ['index.html'], set()
+# The first edition is still served but not linked from the front page, so it is checked from here.
+UNLISTED = ['reader.html', 'text.html']
+EXPECTED_PAGES = {'Leigh_Butler_Book.pdf': 220}
+seen, queue, files = set(), ['index.html'] + UNLISTED, set()
 while queue:
     page = queue.pop()
     if page in seen: continue
@@ -94,7 +97,9 @@ for f in sorted(x for x in files if x.endswith('.pdf')):
     try:
         n = len(PdfReader(os.path.join(ROOT, f)).pages)
         pdf_pages[f] = n; note(f'{f}: {n} pages')
-        if n not in claimed: fail(f'{f} has {n} pages, but the landing page states {sorted(claimed)}')
+        if f in EXPECTED_PAGES:
+            if n != EXPECTED_PAGES[f]: fail(f'{f} has {n} pages, expected {EXPECTED_PAGES[f]}')
+        elif n not in claimed: fail(f'{f} has {n} pages, but the landing page states {sorted(claimed)}')
     except Exception as e:
         fail(f'{f}: does not open as a PDF ({e})')
 json.dump(pdf_pages, open(os.path.join(ROOT, 'tests', '.pdf_pages.json'), 'w'))
