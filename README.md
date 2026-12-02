@@ -16,6 +16,13 @@ I wrote the book with AI tools, and the book says so in its front matter. I set 
 - `Leigh_Butler_Book.pdf`: the book as a 220-page US Letter PDF in its eight chapters (cover, front matter numbered i–vi, chapters numbered 1–213), set in Garamond with 1-inch margins, running headers, and clickable contents and index entries with page numbers.
 - `Leigh_Butler_Book.epub`: the book.
 
+## Concise Edition (2026)
+
+After the internship I wrote a second edition of the book, with every SOP under formal document control. The Concise Edition in `concise/` is that second edition with the background sections left out. It keeps every procedure, card, schedule and record a butler works from, in 478 pages. It was written the same way, with AI tools, and checked by independent AI raters against the course's grading criteria.
+
+- `concise/reader.html` and `concise/text.html`: the same page view and text view, for this edition.
+- `concise/Leigh_Butler_Book_Concise_Edition.pdf` and `.epub`: the book.
+
 To run it on your own computer, serve the folder with any static web server (for example `python -m http.server`) and open `index.html`. Opening the files directly may not work, because the readers fetch the book over HTTP.
 
 The Leigh family, their staff and their homes are invented. Some brands and service providers named in the book are real.
