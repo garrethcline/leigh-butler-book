@@ -23,6 +23,10 @@ After the internship I wrote a second edition of the book (version 2.3, 556 page
 - `second-edition/reader.html` and `second-edition/text.html`: the same page view and text view, for this edition.
 - `second-edition/Leigh_Butler_Book_Second_Edition.pdf` and `.epub`: the book.
 
+## Updates
+
+GitHub Pages lets browsers keep a page for 10 minutes. Each page checks `version.json` without the cache and reloads once if the site has changed, and the book files are fetched with the same version tag. After changing the site, change the version in `version.json` and in `SITE_VERSION` at the top of each page to the same new value.
+
 To run it on your own computer, serve the folder with any static web server (for example `python -m http.server`) and open `index.html`. Opening the files directly may not work, because the readers fetch the book over HTTP.
 
 The Leigh family, their staff and their homes are invented. Some brands and service providers named in the book are real.
